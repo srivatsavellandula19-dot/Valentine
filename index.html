@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Profile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: #fff;
+        text-align: center;
+    }
+
+    header {
+        padding: 80px 20px;
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+
+    p {
+        font-size: 1.1rem;
+        max-width: 700px;
+        margin: auto;
+    }
+
+    .heart {
+        font-size: 4rem;
+        animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+        0%,100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+
+    .btn {
+        display: inline-block;
+        margin: 20px 10px;
+        padding: 14px 30px;
+        background: #fff;
+        color: #ff4d6d;
+        border-radius: 30px;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        background: #ffe3ea;
+    }
+
+    /* Profile Section */
+    .profile {
+        background: #fff;
+        color: #333;
+        margin: 40px auto;
+        padding: 40px 25px;
+        max-width: 800px;
+        border-radius: 18px;
+        text-align: left;
+    }
+
+    .profile h2 {
+        color: #ff4d6d;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .profile ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .profile ul li {
+        padding: 6px 0;
+        font-size: 1.05rem;
+    }
+
+    /* Popup */
+    .popup {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.6);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+    }
+
+    .popup-box {
+        background: #fff;
+        color: #333;
+        padding: 40px;
+        border-radius: 18px;
+        max-width: 420px;
+        text-align: center;
+    }
+
+    .popup-box h2 {
+        color: #ff4d6d;
+    }
+
+    .no-btn {
+        background: #ccc;
+        color: #777;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    footer {
+        padding: 20px;
+        font-size: 0.9rem;
+        opacity: 0.85;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+    <div class="heart">❤️</div>
+    <h1>Happy Valentine’s Day</h1>
+    <p>Some connections don’t need perfect words. They just feel right.</p>
+    <button class="btn" onclick="startExperience()">Start the Moment 🎵</button>
+</header>
+
+<!-- Dating Profile Section -->
+<section class="profile">
+    <h2>About me only for you 💕</h2>
+
+    <p>
+        Calm mind. Sharp focus. Zero drama.<br>
+        I value honesty, effort, and good conversations.<br>
+        If you’re real, we’ll get along.
+    </p>
+
+    <h3>Interests</h3>
+    <ul>
+        <li>🎧 Music</li>
+        <li>💻 Tech & learning</li>
+        <li>🌙 Late-night conversations</li>
+        <li>☕ Simple plans done right</li>
+    </ul>
+</section>
+
+<button class="btn" onclick="openPopup()">One Question 💌</button>
+
+<!-- Proposal Popup -->
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h2>Will You Be My Valentine?</h2>
+        <p>Would you like to spend more time together?</p>
+        <button class="btn" onclick="closePopup()">Yes ❤️</button>
+        <button class="btn no-btn" disabled>No 💔</button>
+    </div>
+</div>
+
+<footer>
+    Made with ❤️ | Valentine’s Day
+</footer>
+
+<script>
+    function startExperience() {
+        document.getElementById("bgMusic").play();
+    }
+
+    function openPopup() {
+        document.getElementById("popup").style.display = "flex";
+    }
+
+    function closePopup() {
+        document.getElementById("popup").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
